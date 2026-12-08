@@ -11,6 +11,7 @@
 │   ├── METHODOLOGY.md      # 流程说明
 │   └── ORIGINAL_README.md  # 原始说明文档存档
 ├── results/metrics.json    # 预生成指标示例
+├── data/sample/            # 随仓库附带的练习数据与在线预览
 └── requirements.txt
 ```
 
@@ -18,7 +19,25 @@
 
 脚本默认读取与自身同目录的 `src/train.csv`（常量 `DATA` 见脚本第 58 行）。请把下载的数据重命名为 `train.csv` 放到 `src/`，或修改该常量指向自定义路径。
 
-> **本仓库不附带任何原始数据、密钥或个人身份信息。** 数据来源、字段口径、获取方式与处理说明见 [`docs/DATA.md`](docs/DATA.md)。
+> **随仓库附带的练习数据已脱敏、合成或来自公开数据集，不含任何个人身份信息、密钥或隐私内容。** 数据来源、字段含义、文件格式与注意事项见 [`docs/DATA.md`](docs/DATA.md)，下载入口见下方「练习数据」。
+
+## 练习数据 · 查看 / 下载
+
+本仓库附带可直接用于练习的数据。在 GitHub 上点开 CSV 可**在线查看表格**，进入文件详情页后用 `Raw` 或 `Download` **下载**；也可以 `git clone` 整个仓库一次性取回。
+
+| 文件 | 格式 | 规模 | 大小 | 性质 |
+|---|---|---|---|---|
+| [`data/sample/train.csv`](data/sample/train.csv) | CSV | 7032 行 × 19 列 | 326 KB | IBM Telco 公开数据集（数值化版） |
+| [`data/sample/train_preview_200.csv`](data/sample/train_preview_200.csv) | CSV | 200 行 × 19 列 | 9 KB | 在线预览（前 200 行） |
+
+清单与合规说明见 [`data/sample/README.md`](data/sample/README.md)，完整字段字典见 [`docs/DATA.md`](docs/DATA.md)。
+
+### 放到脚本能读的位置
+
+```bash
+cp data/sample/train.csv src/train.csv
+python src/churn_analysis.py
+```
 
 ## 运行 / 使用
 
